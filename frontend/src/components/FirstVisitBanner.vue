@@ -17,11 +17,11 @@ function markOld() { ls.setReadBefore(todayIso()); ls.dismissBanner(); }
 </template>
 
 <style scoped>
-.banner { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--banner-bg); border-bottom: 1px solid var(--banner-rule); font-size: 12.5px; color: var(--text-2); }
+.banner { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--banner-bg); border-bottom: 1px solid var(--banner-rule); font-size: calc(12.5px * var(--fs)); color: var(--text-2); }
 .txt { flex: 1; }
 .acts { display: flex; gap: 8px; }
 @media (max-width: 699px) {
-  .banner { flex-direction: column; align-items: stretch; font-size: 14px; }
+  .banner { flex-direction: column; align-items: stretch; font-size: calc(14px * var(--fs)); }
   .acts .btn { flex: 1; justify-content: center; }
 }
 </style>

@@ -15,6 +15,7 @@ import { useLocalState } from '../composables/useLocalState.js';
 import { useMedia } from '../composables/useMedia.js';
 import { useFacets } from '../composables/useFacets.js';
 import { useQueue } from '../composables/useQueue.js';
+import { useLayout } from '../composables/useLayout.js';
 
 const props = defineProps({ mode: { type: String, default: 'unread' }, folderId: String });
 const route = useRoute();
@@ -24,6 +25,8 @@ const ls = useLocalState();
 const { isPhone, isWide } = useMedia();
 const { facets } = useFacets();
 const queue = useQueue();
+const { startDrag } = useLayout();
+const panes = ref(null);
 
 const PAGE = 100;
 const papers = ref([]);
@@ -128,12 +131,14 @@ const emptyText = computed(() =>
     <TopBar ref="topbar" :title="title" :count="visible.length" :is-phone="isPhone" :menu="!isWide" @menu="drawer = true" @mark-all="markAll" />
     <FirstVisitBanner v-if="mode === 'unread'" :total="facets.total" />
     <FilterChips @add="drawer = true" />
-    <div class="panes">
+    <div ref="panes" class="panes">
       <NavPane v-if="isWide" :unread-count="unreadLoaded" />
+      <div v-if="isWide" class="split" @pointerdown="startDrag('nav', $event, panes.clientWidth)"></div>
       <div class="listcol" :class="{ solo: isPhone }">
         <PaperList :papers="visible" :selected-id="selectedId" :loading="loading" :has-more="hasMore" :swipe="isPhone"
                    :empty-text="emptyText" @select="select" @load-more="loadPage()" @mark-day="markDay" />
       </div>
+      <div v-if="isWide" class="split" @pointerdown="startDrag('list', $event, panes.clientWidth)"></div>
       <ReaderPane v-if="!isPhone" :paper-id="selectedId" />
     </div>
     <BottomTabs v-if="isPhone" :unread-count="unreadLoaded" />
@@ -148,5 +153,8 @@ const emptyText = computed(() =>
 .panes { flex: 1; min-height: 0; display: flex; }
 .listcol { width: var(--list-w); flex-shrink: 0; overflow-y: auto; background: var(--pane); border-right: 1px solid var(--rule); }
 .listcol.solo { width: auto; flex: 1; border-right: 0; }
+/* Drag handle straddling the pane border; the border itself stays on the pane. */
+.split { width: 7px; margin: 0 -4px 0 -3px; flex-shrink: 0; cursor: col-resize; z-index: 1; touch-action: none; }
+.split:hover, .split:active { background: var(--accent); opacity: 0.35; }
 @media (min-width: 700px) and (max-width: 1099px) { .listcol { width: 380px; } }
 </style>

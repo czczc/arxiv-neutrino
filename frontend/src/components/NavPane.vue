@@ -94,14 +94,14 @@ const queryFor = () => ({ tags: route.query.tags, collab: route.query.collab, q:
 <style scoped>
 .nav { width: var(--nav-w); flex-shrink: 0; padding: 12px 10px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid var(--rule); overflow-y: auto; background: var(--bg); }
 .group { display: flex; flex-direction: column; }
-.h4 { display: flex; align-items: center; gap: 4px; margin: 0 0 4px 4px; padding: 2px 4px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.h4 { display: flex; align-items: center; gap: 4px; margin: 0 0 4px 4px; padding: 2px 4px; font-size: calc(10.5px * var(--fs)); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 .h4:hover { color: var(--text-3); }
 .chev { transition: transform 0.15s; }
 .chev.closed { transform: rotate(-90deg); }
-.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--r-md); color: var(--text-2); font-size: 12.5px; text-align: left; width: 100%; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--r-md); color: var(--text-2); font-size: calc(12.5px * var(--fs)); text-align: left; width: 100%; }
 .row:hover { background: var(--rule-soft); }
 .row.on { background: var(--nav-on); color: var(--ink); font-weight: 600; }
-.row .c { font-size: 11px; color: var(--faint); }
+.row .c { font-size: calc(11px * var(--fs)); color: var(--faint); }
 .row.user .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row.user .x { display: none; color: var(--faint); width: 16px; height: 16px; align-items: center; justify-content: center; border-radius: 4px; }
 .row.user:hover .x { display: flex; }
@@ -109,12 +109,12 @@ const queryFor = () => ({ tags: route.query.tags, collab: route.query.collab, q:
 .row.user .x:last-of-type:hover { color: var(--bad); }
 .row.user.over { box-shadow: inset 0 2px 0 var(--accent); }
 .row.on .c { color: var(--accent); }
-.more { align-self: flex-start; margin: 4px 8px 0; font-size: 12px; color: var(--accent); display: flex; align-items: center; gap: 4px; }
+.more { align-self: flex-start; margin: 4px 8px 0; font-size: calc(12px * var(--fs)); color: var(--accent); display: flex; align-items: center; gap: 4px; }
 @media (max-width: 699px) {
   .nav { width: min(320px, 85vw); padding: 14px 12px; gap: 18px; }
-  .row { min-height: 44px; font-size: 15px; padding: 0 12px; }
-  .h4 { min-height: 36px; font-size: 12px; }
-  .row .c { font-size: 12.5px; }
-  .more { font-size: 14px; min-height: 44px; display: flex; align-items: center; }
+  .row { min-height: 44px; font-size: calc(15px * var(--fs)); padding: 0 12px; }
+  .h4 { min-height: 36px; font-size: calc(12px * var(--fs)); }
+  .row .c { font-size: calc(12.5px * var(--fs)); }
+  .more { font-size: calc(14px * var(--fs)); min-height: 44px; display: flex; align-items: center; }
 }
 </style>

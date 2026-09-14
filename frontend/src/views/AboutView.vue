@@ -53,14 +53,14 @@ const REPO = 'https://github.com/czczc/arxiv-neutrino';
 <style scoped>
 .shell { height: 100%; display: flex; flex-direction: column; }
 .panes { flex: 1; min-height: 0; display: flex; }
-.content { flex: 1; overflow-y: auto; padding: 18px 28px 40px; max-width: 720px; font-size: 13.5px; line-height: 1.55; color: var(--body); }
-h1 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 6px 0 4px; }
-h2 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 22px 0 6px; padding-bottom: 5px; border-bottom: 2px solid var(--ink); }
+.content { flex: 1; overflow-y: auto; padding: 18px 28px 40px; max-width: 720px; font-size: calc(13.5px * var(--fs)); line-height: 1.55; color: var(--body); }
+h1 { font-size: calc(20px * var(--fs)); font-weight: 700; color: var(--ink); margin: 6px 0 4px; }
+h2 { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--ink); margin: 22px 0 6px; padding-bottom: 5px; border-bottom: 2px solid var(--ink); }
 p, li { margin: 0 0 8px; }
 ul, ol { padding-left: 22px; margin: 0; }
 li .mono { color: var(--text-2); margin-right: 6px; }
 b { color: var(--ink); font-weight: 600; }
 @media (max-width: 699px) {
-  .content { padding: 12px 16px 24px; font-size: 15px; }
+  .content { padding: 12px 16px 24px; font-size: calc(15px * var(--fs)); }
 }
 </style>

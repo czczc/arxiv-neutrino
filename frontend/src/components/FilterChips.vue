@@ -19,11 +19,11 @@ const { tags, collab, q, date, toggleTag, setCollab, setQuery, setDate, active }
 <style scoped>
 .chips { display: flex; gap: 8px; padding: 8px 12px; overflow-x: auto; border-bottom: 1px solid var(--rule-soft); background: var(--pane); scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-hard); background: var(--pane); font-size: 12.5px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-hard); background: var(--pane); font-size: calc(12.5px * var(--fs)); font-weight: 500; color: var(--text-2); white-space: nowrap; }
 .chip.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .chip.add { color: var(--accent); border-style: dashed; }
 @media (max-width: 699px) {
   .chips { padding: 10px 12px; }
-  .chip { height: 34px; padding: 0 12px; font-size: 13.5px; }
+  .chip { height: 34px; padding: 0 12px; font-size: calc(13.5px * var(--fs)); }
 }
 </style>

@@ -44,6 +44,10 @@
   --r-md: 6px;
   --r-lg: 10px;
 
+  /* Font-size multiplier; every font-size is calc(Npx * var(--fs)). 1.1 is the
+     default look; --fs-user is the A−/A+ preference from the theme popover. */
+  --fs: calc(1.1 * var(--fs-user, 1));
+
   --nav-w: 200px;
   --list-w: 440px;
   --bar-h: 44px;

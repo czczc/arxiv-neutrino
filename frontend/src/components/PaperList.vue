@@ -45,17 +45,17 @@ const collapsed = reactive({});
 
 <style scoped>
 .list { display: flex; flex-direction: column; background: var(--pane); }
-.lhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: var(--pane-2); border-bottom: 1px solid var(--rule); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.lhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: var(--pane-2); border-bottom: 1px solid var(--rule); font-size: calc(11px * var(--fs)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
 .lhead { cursor: pointer; user-select: none; }
 .chev { flex-shrink: 0; transition: transform 0.15s; }
 .chev.closed { transform: rotate(-90deg); }
 .cnt { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; }
-.mk { font-weight: 500; font-size: 11.5px; color: var(--accent); height: 34px; }
+.mk { font-weight: 500; font-size: calc(11.5px * var(--fs)); color: var(--accent); height: 34px; }
 .empty { padding: 40px 16px; text-align: center; color: var(--faint); }
-.more { margin: 14px auto 24px; padding: 8px 16px; border: 1px solid var(--rule-hard); border-radius: var(--r-md); color: var(--text-2); font-size: 12.5px; font-weight: 500; background: var(--pane); }
+.more { margin: 14px auto 24px; padding: 8px 16px; border: 1px solid var(--rule-hard); border-radius: var(--r-md); color: var(--text-2); font-size: calc(12.5px * var(--fs)); font-weight: 500; background: var(--pane); }
 @media (max-width: 699px) {
-  .lhead { height: 36px; padding: 0 14px; font-size: 11.5px; background: var(--bg); }
-  .mk { font-size: 13px; font-weight: 600; height: 36px; }
-  .more { min-height: 44px; font-size: 14px; }
+  .lhead { height: 36px; padding: 0 14px; font-size: calc(11.5px * var(--fs)); background: var(--bg); }
+  .mk { font-size: calc(13px * var(--fs)); font-weight: 600; height: 36px; }
+  .more { min-height: 44px; font-size: calc(14px * var(--fs)); }
 }
 </style>

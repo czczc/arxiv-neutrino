@@ -78,13 +78,13 @@ const openDay = (iso) => router.push({ path: '/all', query: { date: iso } });
 .panes { flex: 1; min-height: 0; display: flex; }
 .content { flex: 1; overflow-y: auto; padding: 18px 24px 40px; }
 .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px 32px; max-width: 1000px; }
-h2 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
-.c { font-size: 11.5px; color: var(--faint); font-weight: 400; margin-left: 6px; }
+h2 { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--ink); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.c { font-size: calc(11.5px * var(--fs)); color: var(--faint); font-weight: 400; margin-left: 6px; }
 .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.wd { text-align: center; font-size: 10.5px; font-weight: 600; color: var(--faint); padding-bottom: 2px; }
-.day { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: var(--r-md); border: 1px solid transparent; color: var(--faint); font-size: 12px; }
+.wd { text-align: center; font-size: calc(10.5px * var(--fs)); font-weight: 600; color: var(--faint); padding-bottom: 2px; }
+.day { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: var(--r-md); border: 1px solid transparent; color: var(--faint); font-size: calc(12px * var(--fs)); }
 .day .n { line-height: 1; }
-.day .k { font-size: 10px; line-height: 1; color: var(--accent); font-weight: 600; }
+.day .k { font-size: calc(10px * var(--fs)); line-height: 1; color: var(--accent); font-weight: 600; }
 .day:disabled { cursor: default; }
 .day.future { color: var(--ghost); }
 .day.today { border-color: var(--accent); }
@@ -94,7 +94,7 @@ h2 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 8px; padd
 @media (max-width: 699px) {
   .content { padding: 12px 16px 24px; }
   .months { grid-template-columns: 1fr; }
-  .day { font-size: 14px; }
-  .day .k { font-size: 11px; }
+  .day { font-size: calc(14px * var(--fs)); }
+  .day .k { font-size: calc(11px * var(--fs)); }
 }
 </style>

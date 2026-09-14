@@ -72,9 +72,9 @@ defineExpose({ focusSearch });
 
 <style scoped>
 .bar { height: var(--bar-h); display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pane); border-bottom: 1px solid var(--rule); flex-shrink: 0; }
-.brand { font-weight: 700; font-size: 14px; color: var(--ink); white-space: nowrap; }
+.brand { font-weight: 700; font-size: calc(14px * var(--fs)); color: var(--ink); white-space: nowrap; }
 .search { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 420px; height: 28px; padding: 0 10px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--pane-2); color: var(--faint); }
-.search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: 12.5px; color: var(--body); }
+.search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: calc(12.5px * var(--fs)); color: var(--body); }
 .search input::-webkit-search-cancel-button { display: none; }
 .search:focus-within { border-color: var(--accent); }
 .clear { color: var(--faint); display: flex; }
@@ -83,12 +83,12 @@ defineExpose({ focusSearch });
 .theme-wrap { position: relative; }
 .theme-btn { width: 28px; padding: 0; justify-content: center; }
 .pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 220px; padding: 12px; background: var(--pane); border: 1px solid var(--rule-hard); border-radius: var(--r-lg); box-shadow: 0 8px 24px var(--scrim); }
-.title { flex: 1; font-weight: 700; font-size: 17px; color: var(--ink); display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
-.title .n { font-size: 13px; font-weight: 500; color: var(--accent); }
+.title { flex: 1; font-weight: 700; font-size: calc(17px * var(--fs)); color: var(--ink); display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
+.title .n { font-size: calc(13px * var(--fs)); font-weight: 500; color: var(--accent); }
 @media (max-width: 699px) {
   .bar { height: 56px; gap: 4px; padding: 0 8px 0 4px; }
   .search.phone { max-width: none; height: 40px; border-radius: var(--r-lg); }
-  .search input { font-size: 15px; }
+  .search input { font-size: calc(15px * var(--fs)); }
 }
 @media (max-width: 699px) { .pop { width: 260px; padding: 14px; } }
 </style>

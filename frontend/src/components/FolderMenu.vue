@@ -41,10 +41,10 @@ const count = () => ls.state.folders.filter((f) => f.ids[props.paperId]).length;
 .wrap:has(.abtn) { flex: 1; }
 .pop { position: absolute; left: 0; bottom: auto; top: calc(100% + 6px); z-index: 30; min-width: 200px; padding: 6px; background: var(--pane); border: 1px solid var(--rule-hard); border-radius: var(--r-lg); box-shadow: 0 8px 24px var(--scrim); display: flex; flex-direction: column; }
 .wrap:has(.abtn) .pop { top: auto; bottom: calc(100% + 6px); }
-.item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-md); font-size: 13px; color: var(--text-2); cursor: pointer; }
+.item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-md); font-size: calc(13px * var(--fs)); color: var(--text-2); cursor: pointer; }
 .item:hover { background: var(--rule-soft); }
 .item input { accent-color: var(--accent); }
-.none { padding: 6px 8px; font-size: 12.5px; color: var(--faint); }
-.new { display: flex; align-items: center; gap: 6px; padding: 6px 8px; margin-top: 4px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--accent); }
-@media (max-width: 699px) { .item { min-height: 44px; font-size: 15px; } .new { min-height: 44px; font-size: 14px; } }
+.none { padding: 6px 8px; font-size: calc(12.5px * var(--fs)); color: var(--faint); }
+.new { display: flex; align-items: center; gap: 6px; padding: 6px 8px; margin-top: 4px; border-top: 1px solid var(--rule); font-size: calc(12.5px * var(--fs)); color: var(--accent); }
+@media (max-width: 699px) { .item { min-height: 44px; font-size: calc(15px * var(--fs)); } .new { min-height: 44px; font-size: calc(14px * var(--fs)); } }
 </style>

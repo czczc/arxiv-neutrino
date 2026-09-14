@@ -21,8 +21,8 @@ const tabs = [
 
 <style scoped>
 .tabs { display: flex; height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--rule); background: var(--pane); flex-shrink: 0; }
-.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--faint); }
+.tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: calc(11px * var(--fs)); font-weight: 500; color: var(--faint); }
 .tab.on { color: var(--accent); }
 .ic { position: relative; display: flex; }
-.badge { position: absolute; top: -5px; right: -16px; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+.badge { position: absolute; top: -5px; right: -16px; font-size: calc(10px * var(--fs)); font-weight: 600; padding: 1px 5px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
 </style>

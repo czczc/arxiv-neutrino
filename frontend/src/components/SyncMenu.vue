@@ -55,9 +55,9 @@ async function doImport(e) {
 .icon-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-lg); color: var(--text-2); flex-shrink: 0; }
 .theme-btn { width: 28px; padding: 0; justify-content: center; }
 .pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 260px; padding: 8px; background: var(--pane); border: 1px solid var(--rule-hard); border-radius: var(--r-lg); box-shadow: 0 8px 24px var(--scrim); display: flex; flex-direction: column; }
-.note { padding: 4px 8px 8px; font-size: 12px; line-height: 1.45; color: var(--faint); border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
-.item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--r-md); font-size: 13px; color: var(--text-2); text-align: left; }
+.note { padding: 4px 8px 8px; font-size: calc(12px * var(--fs)); line-height: 1.45; color: var(--faint); border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--r-md); font-size: calc(13px * var(--fs)); color: var(--text-2); text-align: left; }
 .item:hover { background: var(--rule-soft); }
-.msg { padding: 6px 8px 2px; font-size: 12px; color: var(--good); }
-@media (max-width: 699px) { .item { min-height: 44px; font-size: 15px; } .note { font-size: 13px; } }
+.msg { padding: 6px 8px 2px; font-size: calc(12px * var(--fs)); color: var(--good); }
+@media (max-width: 699px) { .item { min-height: 44px; font-size: calc(15px * var(--fs)); } .note { font-size: calc(13px * var(--fs)); } }
 </style>

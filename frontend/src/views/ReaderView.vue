@@ -43,7 +43,7 @@ function readNext(paper) {
 .bar { height: 56px; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 4px; border-bottom: 1px solid var(--rule); flex-shrink: 0; }
 .icon-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-lg); color: var(--text-2); }
 .icon-btn.dim { color: var(--ghost); }
-.pos { flex: 1; text-align: center; font-size: 13px; color: var(--dim); }
+.pos { flex: 1; text-align: center; font-size: calc(13px * var(--fs)); color: var(--dim); }
 .pos b { color: var(--ink); font-weight: 600; }
 @media (min-width: 700px) { .shell { max-width: 860px; margin: 0 auto; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); } }
 </style>

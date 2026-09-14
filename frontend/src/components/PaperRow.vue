@@ -63,7 +63,7 @@ function te() {
 
 <style scoped>
 .swipe { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule-soft); scroll-margin-top: 34px; }
-.reveal { position: absolute; top: 0; bottom: 0; width: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--on-accent); opacity: 0.6; }
+.reveal { position: absolute; top: 0; bottom: 0; width: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: calc(12px * var(--fs)); font-weight: 600; color: var(--on-accent); opacity: 0.6; }
 .reveal.arm { opacity: 1; }
 .reveal.left { left: 0; background: var(--good); }
 .reveal.right { right: 0; background: var(--star); }
@@ -75,16 +75,16 @@ function te() {
 .st { color: var(--ghost); margin-top: 1px; flex-shrink: 0; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
 .st.on { color: var(--star); }
 .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.t { font-weight: 600; font-size: 13px; color: var(--ink); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.t { font-weight: 600; font-size: calc(13px * var(--fs)); color: var(--ink); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .row.read .t { font-weight: 400; color: var(--read); }
-.m { font-size: 11.5px; color: var(--faint); display: flex; gap: 6px; white-space: nowrap; overflow: hidden; }
+.m { font-size: calc(11.5px * var(--fs)); color: var(--faint); display: flex; gap: 6px; white-space: nowrap; overflow: hidden; }
 .m b { color: var(--text-3); font-weight: 600; }
 .m .tg { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 699px) {
   .row { padding: 12px 14px 12px 12px; min-height: 44px; }
   .dot { width: 8px; height: 8px; margin-top: 7px; }
   .st { width: 32px; height: 32px; margin: -6px -6px 0 -8px; }
-  .t { font-size: 15px; }
-  .m { font-size: 12.5px; }
+  .t { font-size: calc(15px * var(--fs)); }
+  .m { font-size: calc(12.5px * var(--fs)); }
 }
 </style>

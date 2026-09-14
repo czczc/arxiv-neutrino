@@ -91,24 +91,24 @@ function openArxiv() { ls.markRead([paper.value.arxiv_id]); }
 .empty { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--faint); padding: 40px; text-align: center; }
 .acts { display: flex; gap: 8px; align-items: center; }
 .sp { flex: 1; }
-.title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
-.meta { font-size: 12.5px; color: var(--dim); display: flex; gap: 8px; flex-wrap: wrap; }
+.title { margin: 0; font-size: calc(20px * var(--fs)); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.meta { font-size: calc(12.5px * var(--fs)); color: var(--dim); display: flex; gap: 8px; flex-wrap: wrap; }
 .meta b { color: var(--text-2); font-weight: 600; }
-.authors { font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
+.authors { font-size: calc(12.5px * var(--fs)); color: var(--text-3); line-height: 1.5; }
 section p { margin: 0; }
-.sum { font-size: 14px; line-height: 1.55; color: var(--body); }
+.sum { font-size: calc(14px * var(--fs)); line-height: 1.55; color: var(--body); }
 .sum.pending { color: var(--faint); font-style: italic; }
-.abs { font-size: 13px; line-height: 1.55; color: var(--text-3); }
-.foot { margin-top: auto; padding-top: 14px; font-size: 11.5px; color: var(--faint); }
+.abs { font-size: calc(13px * var(--fs)); line-height: 1.55; color: var(--text-3); }
+.foot { margin-top: auto; padding-top: 14px; font-size: calc(11.5px * var(--fs)); color: var(--faint); }
 .actionbar { display: flex; gap: 8px; padding: 10px 12px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--pane); }
-.abtn, :deep(.abtn) { flex: 1; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid var(--rule-hard); border-radius: var(--r-lg); background: var(--pane); color: var(--text-2); font-size: 11.5px; font-weight: 600; }
+.abtn, :deep(.abtn) { flex: 1; height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 1px solid var(--rule-hard); border-radius: var(--r-lg); background: var(--pane); color: var(--text-2); font-size: calc(11.5px * var(--fs)); font-weight: 600; }
 .btn.del-on, .abtn.del-on { color: var(--bad); }
 .abtn.star-on { color: var(--star-ink); border-color: var(--star-rule); background: var(--star-bg); }
 .abtn.primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .compact { background: var(--pane); }
 .compact .scroll { padding: 18px 18px 24px; }
-.compact .title { font-size: 21px; }
-.compact .meta, .compact .authors { font-size: 13px; }
-.compact .sum { font-size: 15.5px; line-height: 1.5; }
-.compact .abs { font-size: 14px; line-height: 1.5; }
+.compact .title { font-size: calc(21px * var(--fs)); }
+.compact .meta, .compact .authors { font-size: calc(13px * var(--fs)); }
+.compact .sum { font-size: calc(15.5px * var(--fs)); line-height: 1.5; }
+.compact .abs { font-size: calc(14px * var(--fs)); line-height: 1.5; }
 </style>

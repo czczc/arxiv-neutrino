@@ -9,6 +9,7 @@
         var p = JSON.parse(localStorage.getItem('arxivnu:theme:v1') || '{}');
         var dark = p.appearance === 'dark' || ((p.appearance || 'system') === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : (p.light || 'cool');
+        if (p.fontScale) document.documentElement.style.setProperty('--fs-user', p.fontScale);
       } catch (e) {}
     </script>
     <title>Neutrino Daily</title>
