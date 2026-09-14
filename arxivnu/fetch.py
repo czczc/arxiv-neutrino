@@ -13,7 +13,7 @@ import feedparser
 import httpx
 
 from arxivnu.db import WORK_DIR, get_conn, init_db
-from arxivnu.utils import pick_collaboration, split_author_string
+from arxivnu.utils import collaboration_from_authors, pick_collaboration, split_author_string
 
 RSS_FEEDS = {
     "hep-ex": "https://rss.arxiv.org/rss/hep-ex",
@@ -318,20 +318,28 @@ def main():
                 print(f"dropped (InspireHEP: {inspire['document_type']})")
                 skipped_proceedings += 1
                 continue
-            # Drop known collider experiments unrelated to neutrino physics
-            if inspire["collaboration"] in EXCLUDED_COLLABORATIONS:
-                print(f"dropped (collider experiment: {inspire['collaboration']})")
-                skipped_keyword += 1
-                continue
-            if p["arxiv_id"] in ambiguous_ids and is_included_collaboration(inspire["collaboration"]):
-                ambiguous_ids.discard(p["arxiv_id"])
-                promoted.append(p)
-                print(f"ok, promoted to certain (collab={inspire['collaboration']})")
-                enriched.append(p)
-                continue
-            print(f"ok ({inspire['document_type'] or 'unknown type'}, collab={inspire['collaboration'] or 'none'})")
+            src = "InspireHEP"
         else:
-            print("no InspireHEP record")
+            # Inspire usually lags arXiv by hours to days; fall back to the
+            # author list. arxiv-enrich replaces this once Inspire catches up.
+            p["collaboration"] = collaboration_from_authors(p["authors"], p["title"])
+            src = "authors" if p["collaboration"] else None
+        collab = p.get("collaboration", "")
+        # Drop known collider experiments unrelated to neutrino physics
+        if collab in EXCLUDED_COLLABORATIONS:
+            print(f"dropped (collider experiment: {collab})")
+            skipped_keyword += 1
+            continue
+        if p["arxiv_id"] in ambiguous_ids and is_included_collaboration(collab):
+            ambiguous_ids.discard(p["arxiv_id"])
+            promoted.append(p)
+            print(f"ok, promoted to certain (collab={collab})")
+            enriched.append(p)
+            continue
+        if inspire:
+            print(f"ok ({inspire['document_type'] or 'unknown type'}, collab={collab or 'none'})")
+        else:
+            print(f"no InspireHEP record" + (f" (collab={collab} from {src})" if src else ""))
         enriched.append(p)
 
     # Store to DB

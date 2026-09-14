@@ -16,6 +16,7 @@ dependencies = [
 arxiv-fetch = "arxivnu.fetch:main"
 arxiv-apply = "arxivnu.apply:main"
 arxiv-backfill = "arxivnu.backfill:main"
+arxiv-enrich = "arxivnu.enrich:main"
 arxiv-exclude = "arxivnu.exclude:main"
 
 [build-system]

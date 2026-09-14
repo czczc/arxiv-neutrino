@@ -1,4 +1,4 @@
-from arxivnu.utils import normalize_collaboration, pick_collaboration
+from arxivnu.utils import collaboration_from_authors, normalize_collaboration, pick_collaboration
 
 
 def test_normalize_strips_footnotes_parens_and_word():
@@ -34,3 +34,11 @@ def test_included_collaboration():
     assert not is_included_collaboration("MicroBooNE")
     assert not is_included_collaboration("")
     assert not is_included_collaboration(None)
+
+
+def test_collaboration_from_authors():
+    assert collaboration_from_authors(["NOvA Collaboration", "S. Abubakar"]) == "NOvA"
+    assert collaboration_from_authors(["MicroBooNE collaboration", "P. Abratenko"]) == "MicroBooNE"
+    assert collaboration_from_authors(["50 Collaboration", "P. Agnes"], "Results from DarkSide-50") == "DarkSide-50"
+    assert collaboration_from_authors(["P. Agnes", "T. Alexander"]) == ""
+    assert collaboration_from_authors([]) == ""

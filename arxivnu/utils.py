@@ -67,3 +67,12 @@ def pick_collaboration(collabs: list[dict], title: str = "") -> str:
     curated = [c for c in collabs if c.get("record")]
     raw = (curated or collabs)[0].get("value", "")
     return normalize_collaboration(raw, title)
+
+
+def collaboration_from_authors(authors: list[str], title: str = "") -> str:
+    """Fallback when InspireHEP has no record yet: arXiv author lists often
+    start with an entry like "NOvA Collaboration". Returns "" if none."""
+    for a in authors:
+        if re.search(r"\bcollaboration$", a.strip(), flags=re.IGNORECASE):
+            return normalize_collaboration(a, title)
+    return ""

@@ -21,6 +21,8 @@ for i in $(seq 1 12); do
 done
 
 uv run arxiv-fetch
+# InspireHEP lags arXiv; fill in collaborations for recent papers it has since indexed.
+uv run arxiv-enrich || echo "arxiv-enrich failed; continuing"
 
 total=$(python3 -c "
 import json, os

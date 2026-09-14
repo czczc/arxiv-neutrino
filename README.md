@@ -35,6 +35,7 @@ The rules live in `arxivnu/fetch.py`.
 ```
 arxivnu/          Python package
   fetch.py        arXiv RSS/API + InspireHEP → DB + pending.json      (arxiv-fetch)
+  enrich.py       retry InspireHEP for recent papers it lagged on        (arxiv-enrich)
   apply.py        results.json → DB                                    (arxiv-apply)
   backfill.py     re-run fetch for a date range                        (arxiv-backfill)
   exclude.py      hide a paper for good; curation, server-side only    (arxiv-exclude)
@@ -66,6 +67,8 @@ scripts/daily.sh
 ```
 
 1. `arxiv-fetch` pulls today's papers, filters, enriches via InspireHEP, writes `pending.json`
+   (if Inspire has no record yet, the collaboration is read from the author list); `arxiv-enrich`
+   then retries Inspire for the last 3 weeks of papers it had lagged on
 2. `claude -p "/arxiv-summarize"` (Claude Code CLI) writes `results.json`
 3. `arxiv-apply` writes summaries and tags to the DB
 
