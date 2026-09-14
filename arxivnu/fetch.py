@@ -119,6 +119,10 @@ def fetch_rss(url: str) -> list[dict]:
         raise RuntimeError(f"feed fetch/parse failed: {feed.bozo_exception!r}")
     papers = []
     for entry in feed.entries:
+        # The feed also lists new versions of old papers ("replace",
+        # "replace-cross"); only first announcements count as new.
+        if (entry.get("arxiv_announce_type") or "").startswith("replace"):
+            continue
         arxiv_id = extract_arxiv_id(getattr(entry, "id", "") or getattr(entry, "link", ""))
         if not arxiv_id:
             continue

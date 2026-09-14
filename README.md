@@ -66,7 +66,7 @@ Tests: `uv run pytest`.
 scripts/daily.sh
 ```
 
-1. `arxiv-fetch` pulls today's papers, filters, enriches via InspireHEP, writes `pending.json`
+1. `arxiv-fetch` pulls today's new and cross-listed papers (replaced versions are skipped), filters, enriches via InspireHEP, writes `pending.json`
    (if Inspire has no record yet, the collaboration is read from the author list); `arxiv-enrich`
    then retries Inspire for the last 3 weeks of papers it had lagged on
 2. `claude -p "/arxiv-summarize"` (Claude Code CLI) writes `results.json`

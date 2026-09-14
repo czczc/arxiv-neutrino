@@ -42,3 +42,15 @@ def test_collaboration_from_authors():
     assert collaboration_from_authors(["50 Collaboration", "P. Agnes"], "Results from DarkSide-50") == "DarkSide-50"
     assert collaboration_from_authors(["P. Agnes", "T. Alexander"]) == ""
     assert collaboration_from_authors([]) == ""
+
+
+def test_fetch_rss_skips_replacements():
+    from arxivnu.fetch import fetch_rss
+    rss = """<?xml version="1.0"?><rss version="2.0" xmlns:arxiv="http://arxiv.org/schemas/atom">
+<channel><title>t</title>
+<item><title>New one</title><link>https://arxiv.org/abs/2609.10001</link><arxiv:announce_type>new</arxiv:announce_type></item>
+<item><title>Cross</title><link>https://arxiv.org/abs/2609.10002</link><arxiv:announce_type>cross</arxiv:announce_type></item>
+<item><title>Replaced</title><link>https://arxiv.org/abs/2408.10926v2</link><arxiv:announce_type>replace</arxiv:announce_type></item>
+<item><title>Replaced cross</title><link>https://arxiv.org/abs/2510.06519v3</link><arxiv:announce_type>replace-cross</arxiv:announce_type></item>
+</channel></rss>"""
+    assert [p["arxiv_id"] for p in fetch_rss(rss)] == ["2609.10001", "2609.10002"]
