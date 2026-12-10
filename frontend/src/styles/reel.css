@@ -339,11 +339,9 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .rl-film.fast { filter: url(#rl-streak); }
-    .rl-screen.warming .rl-optics .lamp { animation: rl-warm 1.1s ease-out both; }
   }
 }
 
-@keyframes rl-warm { from { background-color: #000; opacity: 1; filter: brightness(.25); } to { filter: brightness(1); } }
 
 @media print {
   html:has(.reel), html:has(.reel) body, html:has(.reel) #app { height: auto; overflow: visible; background: #fff; }

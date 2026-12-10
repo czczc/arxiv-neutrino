@@ -507,24 +507,16 @@ export function mountReel(root, opts) {
 
   /* ---------- start ---------- */
 
-  let introTimer = 0;
   load(opts.papers);
   thread();
-  const at = DAYS.findIndex(d => d.date === opts.date), last = DAYS.length - 1;
-  cur = at >= 0 ? at : last;
+  const at = DAYS.findIndex(d => d.date === opts.date);
+  cur = at >= 0 ? at : DAYS.length - 1;      // no day asked for: the latest
   readout();
-  if (at >= 0 || still.matches) { spool(cur, true); }
-  else {
-    // no day asked for: thread the film from its first frame to the latest
-    screen.classList.add('warming');
-    film.scrollLeft = 0; cur = 0; readout();
-    introTimer = setTimeout(() => spool(last), 650);
-  }
+  spool(cur, true);
 
   return {
     destroy() {
       gone = true;
-      clearTimeout(introTimer);
       stopTween();
       removeEventListener('keydown', onKey);
       resize.disconnect();
