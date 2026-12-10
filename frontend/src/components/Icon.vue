@@ -12,6 +12,7 @@ const paths = {
   external: 'M7 17L17 7M9 7h8v8',
   close: 'M6 6l12 12M18 6L6 18',
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  reel: 'M3 5h18v14H3zM7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4',
   folder: 'M3 7h6l2 2h10v11H3z',
   plus: 'M12 5v14M5 12h14',
   sync: 'M7 20V4m0 0L3 8m4-4l4 4M17 4v16m0 0l4-4m-4 4l-4-4',

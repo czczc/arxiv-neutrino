@@ -39,6 +39,7 @@ const REPO = 'https://github.com/czczc/arxiv-neutrino';
         <h2>Reading</h2>
         <p>There is no login. Stars, read marks, deletions and folders live in this browser's local storage. Use the export/import button in the top bar to move them to another browser as a JSON file. Deleted papers are hidden from every list except the Deleted folder.</p>
         <p><b>Folders.</b> Create your own folders with "New folder" in the left pane and file a paper into any number of them with "Add to" in its reader. Drag folders to reorder them, and use the pencil and cross that appear on hover to rename or delete one. Deleting a folder does not delete its papers.</p>
+        <p><b>Microfilm view.</b> The film icon in the top bar (the Reel tab on a phone) shows the same feed as a reel of newspaper front pages, one per day that has papers. A headline is the paper's own title and the text under it is the summary above; the paper with the longest author list leads the page, which is no judgement of its importance. Drag the film or use the buttons to change the day; a headline opens the paper here. Deleted papers are left off the pages.</p>
         <p>Keyboard: <b>j</b>/<b>k</b> move, <b>s</b> star, <b>e</b> mark read, <b>d</b> delete, <b>o</b> open on arXiv, <b>/</b> search.</p>
 
         <h2>Source</h2>

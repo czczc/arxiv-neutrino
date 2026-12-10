@@ -41,7 +41,7 @@ arxivnu/          Python package
   exclude.py      hide a paper for good; curation, server-side only    (arxiv-exclude)
   api.py          FastAPI: read-only /api/* + serves frontend/dist
   db.py           SQLite schema; ARXIV_DB / ARXIV_WORK env overrides
-frontend/         Vite + Vue 3 SPA (nav · paper list · reader; calendar archive; about)
+frontend/         Vite + Vue 3 SPA (nav · paper list · reader; calendar archive; microfilm reel; about)
 scripts/          daily.sh (pipeline), deploy.sh (server)
 .claude/commands/arxiv-summarize.md   the Claude Code skill used by the pipeline
 ```

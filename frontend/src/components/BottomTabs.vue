@@ -7,6 +7,7 @@ const tabs = [
   { to: '/all', label: 'All', icon: 'inbox' },
   { to: '/unread', label: 'Unread', icon: 'check' },
   { to: '/starred', label: 'Starred', icon: 'star' },
+  { to: '/reel', label: 'Reel', icon: 'reel' },
 ];
 </script>
 

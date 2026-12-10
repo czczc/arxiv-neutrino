@@ -60,6 +60,7 @@ defineExpose({ focusSearch });
       <button class="btn" @click="emit('mark-all')"><Icon name="check-all" :size="13" />Mark all read</button>
       <span class="grow"></span>
       <router-link to="/archive" class="btn theme-btn" aria-label="Archive" title="Archive"><Icon name="calendar" :size="14" /></router-link>
+      <router-link to="/reel" class="btn theme-btn" aria-label="Microfilm view" title="Microfilm view"><Icon name="reel" :size="14" /></router-link>
       <SyncMenu />
       <router-link to="/about" class="btn theme-btn" aria-label="About" title="About"><Icon name="info" :size="14" /></router-link>
       <div ref="themeEl" class="theme-wrap">
